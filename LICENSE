@@ -1,0 +1,57 @@
+# 许可协议
+
+Copyright (c) 2026 crispens · fanqiecli
+
+本仓库（`crispens/fanqiecli`）采用**分类许可**，以区分「CLI 使用脚本/示例代码」与「产品文档/视觉素材」：
+
+---
+
+## 1. CLI 使用脚本、示例代码与 Agent Skill（MIT License）
+
+以下目录中的代码与配置文件采用 **MIT License**：
+
+- `scripts/`（跨平台安装脚本）
+- `examples/`（Shell / Python / AI Agent 调用示例）
+- `skills/`（`SKILL.md` 技能描述文件）
+
+```text
+MIT License
+
+Copyright (c) 2026 crispens
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## 2. 文档、界面截图与图形素材（CC BY-NC 4.0）
+
+本仓库中的 **`README.md`、`docs/`、`assets/`（含 Logo、SVG 徽章、架构图与界面截图）** 采用
+[Creative Commons Attribution-NonCommercial 4.0 International（CC BY-NC 4.0）](https://creativecommons.org/licenses/by-nc/4.0/deed.zh) 许可：
+
+- **署名**：转载或演绎须注明来源 `https://github.com/crispens/fanqiecli`。
+- **非商业性使用**：不得将本文档、架构图或界面截图用于商业产品宣传、付费课程、培训或引流落地页。
+
+---
+
+## 3. 不涵盖的内容
+
+1. **闭源实现代码**：本仓库不包含核心协议实现、服务端与 Web 前后端源码，亦不包含对该部分代码的授权。
+2. **第三方版权内容**：界面截图中出现的书籍名称、封面图、作者信息与正文片段归各自原权利人所有，仅作界面示意。
+3. **商标声明**：「番茄小说」等名称与标识归其权利人所有；本项目为非官方第三方工具，未获授权、认可或赞助。

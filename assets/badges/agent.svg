@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="20" role="img" aria-label="AI Agent: SKILL.md Ready">
+  <title>AI Agent: SKILL.md Ready</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <clipPath id="r"><rect width="166" height="20" rx="3" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="62" height="20" fill="#555"/>
+    <rect x="62" width="104" height="20" fill="#EF4444"/>
+    <rect width="166" height="20" fill="url(#s)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif" font-size="11">
+    <text x="31" y="15" fill="#010101" fill-opacity=".3">AI Agent</text>
+    <text x="31" y="14">AI Agent</text>
+    <text x="114" y="14" font-weight="600">SKILL.md Ready</text>
+  </g>
+</svg>

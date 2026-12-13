@@ -1,0 +1,140 @@
+# CLI 完整使用手册
+
+`fanqie` 是一个跨平台单文件命令行工具，适合个人终端快捷阅读、自动化批量导出以及作为上游工具接入 Shell / Python / AI Agent 管道。
+
+---
+
+## 安装与更新
+
+### 一键安装
+
+- **macOS / Linux**：
+  ```sh
+  curl -fsSL https://api.fanqiecli.com/api/cli/install.sh | sh
+  ```
+- **Windows（PowerShell）**：
+  ```powershell
+  irm https://api.fanqiecli.com/api/cli/install.ps1 | iex
+  ```
+
+### 自定义安装参数
+
+| 环境变量 | 说明 | 默认值 |
+|---|---|---|
+| `FANQIE_INSTALL_DIR` | 二进制安装目录 | macOS/Linux: `~/.local/bin`；Windows: `%LOCALAPPDATA%\fanqie\bin` |
+| `FANQIE_BASE_URL` | 自定义二进制分发源 URL | `https://api.fanqiecli.com/api/cli/releases` |
+
+安装完成后验证：
+
+```bash
+fanqie --version
+fanqie --help
+```
+
+---
+
+## 命令参考
+
+### 1. 搜索书籍：`fanqie search`
+
+```bash
+fanqie search <keyword> [选项]
+```
+
+| 参数 | 默认值 | 说明 |
+|---|---|---|
+| `--pages N` | `1` | 翻页数量（自动跨页去重） |
+| `--json` | `false` | 输出原始 JSON 数组，便于脚本和 Agent 解析 |
+| `--pick` | `false` | 交互模式：展示列表后输入序号立即下载整本 |
+| `-w, --workers N` | `24` | 配合 `--pick` 时的下载并发数 |
+| `--cache DIR` | `./fq_cache` | 配合 `--pick` 时的章节缓存目录 |
+
+示例：
+
+```bash
+# 普通终端阅读
+fanqie search "十日终焉" --pages 2
+
+# 交互选书直接下载
+fanqie search "十日终焉" --pick
+
+# 配合 jq 提取前 5 本书的 ID、书名与评分
+fanqie search "悬疑" --json | jq -r '.[:5][] | "\(.book_id)\t\(.score)\t\(.book_name)"'
+```
+
+### 2. 书籍详情：`fanqie info`
+
+```bash
+fanqie info <book_id> [--json]
+```
+
+输出书名、作者、评分、分类、章节数、字数、完结状态、最新章节标题与简介。
+
+### 3. 分章目录：`fanqie chapters`
+
+```bash
+fanqie chapters <book_id> [--limit 30] [--all] [--json]
+```
+
+| 参数 | 默认值 | 说明 |
+|---|---|---|
+| `--limit N` | `30` | 默认仅展示前 N 章 |
+| `--all` | `false` | 展示全量章节 |
+| `--json` | `false` | 输出 JSON 数组，每项含 `item_id` 与 `title` |
+
+### 4. 单章正文：`fanqie chapter`
+
+```bash
+fanqie chapter <item_id> [--limit 0] [--json]
+```
+
+| 参数 | 默认值 | 说明 |
+|---|---|---|
+| `--limit N` | `0` | 仅打印正文前 N 个字符（`0` 表示输出全文） |
+| `--json` | `false` | 输出包含 `title` 与 `text` 的 JSON 对象 |
+
+### 5. 并发下载导出：`fanqie download`
+
+```bash
+fanqie download <book_id> [选项]
+```
+
+| 参数 | 默认值 | 说明 |
+|---|---|---|
+| `-o, --output PATH` | 自动按书名命名 | 输出 TXT 路径；省略时自动命名为 `<书名>.txt` 或 `<书名>_1-50章.txt` |
+| `-w, --workers N` | `24` | 并发线程数（推荐 8–24） |
+| `--cache DIR` | `./fq_cache` | 章节级断点续传缓存目录 |
+| `--start N` | 首章 | 起始章节号（1-based，含） |
+| `--end N` | 末章 | 结束章节号（1-based，含） |
+
+示例：
+
+```bash
+# 下载整本（自动命名，可随时 Ctrl+C 中断并重跑续传）
+fanqie download 7143038691944959011
+
+# 只下载第 1~50 章并指定保存路径
+fanqie download 7143038691944959011 --start 1 --end 50 -w 16 -o 十日终焉_试读.txt
+```
+
+### 6. Agent Skill 管理：`fanqie skill`
+
+```bash
+fanqie skill                              # 打印内置 SKILL.md 原文
+fanqie skill --install <agent>            # 一键安装到指定 Agent（claude/codex/antigravity/cursor/project）
+fanqie skill --path /custom/SKILL.md      # 导出到自定义路径
+```
+
+---
+
+## 断点续传缓存机制
+
+- 下载时，每个已成功拉取的章节都会按 `book_id` / `item_id` 持久化写入 `--cache` 目录（默认 `./fq_cache`）。
+- 中断后重跑同一下载命令，已落盘的章节会直接从本地读取（控制台实时显示 `缓存命中` 计数），仅请求未完成章节。
+- 如果本机同时使用 Web 端本地服务，两者可指向同一个 `./fq_cache` 目录实现缓存复用。
+
+---
+
+## 更多示例
+
+查看 [`examples/`](../examples/README.md) 获取完整的 Shell 工作流脚本、Python 评分筛选导出脚本、批量书单工具与 AI Agent Tool Wrapper。
