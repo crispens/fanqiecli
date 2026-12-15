@@ -4,11 +4,11 @@
 
 # 番茄CLI · fanqiecli
 
-**番茄小说全平台阅读与批量下载工具** —— 在线书城阅读器 + 免依赖跨平台单文件 CLI + AI Agent 原生 Skill。
-**不依赖模拟器、不装 App、不做字体反混淆**，全部接口直出明文。网页即开即读，终端一行命令搜书、看目录、并发导出整本 TXT。
+**番茄小说下载器 & 免费在线阅读器** —— 网页书城阅读器 + 免依赖跨平台单文件 CLI + AI Agent 原生 Skill。
+支持番茄免费小说搜书、看目录、在线沉浸阅读与整本批量导出 TXT；**不依赖模拟器、不装 App、不做字体反混淆**，全部接口直出明文。
 
-**Fanqie Novel Reader & CLI Downloader**: read online in any browser, or install a zero-dependency
-single-file CLI (`fanqie`) for macOS, Linux, and Windows with `--json` pipelines and built-in AI Agent `SKILL.md`.
+**Fanqie Novel Downloader & Web Reader (Tomato Novel CLI)**: read Chinese web novels online in any browser,
+or install a zero-dependency single-file CLI (`fanqie`) for macOS, Linux, and Windows with `--json` pipelines and built-in AI Agent `SKILL.md`.
 
 <p>
   <a href="https://fanqiecli.com?utm_source=github&utm_medium=readme&utm_campaign=fanqiecli">
@@ -275,7 +275,7 @@ fanqiecli/
 
 <br />
 
-`fanqiecli` is a reader, downloader, and AI-agent toolkit for Fanqie Novel (番茄小说).
+`fanqiecli` is a Fanqie Novel (Tomato Novel / 番茄小说) downloader, web reader, and AI-agent CLI toolkit.
 It ships as a browser-based web reader at <https://fanqiecli.com>, a zero-dependency cross-platform
 single-file CLI (`fanqie`) with `--json` output and resumable chapter caching, and a standard
 `SKILL.md` integration for AI coding agents such as Claude Code, Codex CLI, Cursor, and Antigravity.
