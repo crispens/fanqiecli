@@ -25,7 +25,7 @@ or install a zero-dependency single-file CLI (`fanqie`) for macOS, Linux, and Wi
 </p>
 
 <p>
-  <img src="assets/badges/version.svg" height="20" alt="version v1.1.0" />
+  <img src="assets/badges/version.svg" height="20" alt="version v1.2.1" />
   <img src="assets/badges/status.svg" height="20" alt="status online" />
   <img src="assets/badges/platform.svg" height="20" alt="CLI macOS Linux Windows" />
   <img src="assets/badges/agent.svg" height="20" alt="AI Agent SKILL.md Ready" />
@@ -213,9 +213,10 @@ fanqiecli/
 
 | 维度 | 说明 |
 |---|---|
-| 主线版本 | `v1.1.0` |
+| 主线版本 | `v1.2.1` |
 | 在线站点 | <https://fanqiecli.com> |
 | CLI & Agent 中心 | <https://fanqiecli.com/cli> |
+| AI 摘要规范 | <https://fanqiecli.com/llms.txt> |
 | 安装脚本 | `https://api.fanqiecli.com/api/cli/install.sh` · `install.ps1` |
 | 健康检查 | <https://api.fanqiecli.com/api/health> |
 | 前端栈 | React · TypeScript · Vite · Tailwind CSS · Cloudflare Pages |
@@ -271,15 +272,22 @@ fanqiecli/
 </details>
 
 <details>
+<summary><b>番茄CLI（crispens/fanqiecli）与同类番茄小说下载器有何区别？</b></summary>
+
+<br />
+
+`crispens/fanqiecli`（`fanqie` 单文件二进制 + `fanqiecli.com`）专注**免环境依赖单文件 CLI、`--json` 自动化管道、AI Agent 原生 `SKILL.md` 与配套 Web 工具站**，全接口匿名直出明文（无需账号 Cookie、无需网页字体反混淆），默认导出 UTF-8 明文 TXT 并支持 `./fq_cache` 章节级断点续传。本项目不包含 Rust TUI `view`、EPUB 打包或 TTS 有声书功能，与 `Tomato-Novel-Downloader` 及其他需 Cookie / 字形反混淆的同名仓库属于不同独立项目。
+
+</details>
+
+<details>
 <summary><b>What is fanqiecli?</b></summary>
 
 <br />
 
-`fanqiecli` is a Fanqie Novel (Tomato Novel / 番茄小说) downloader, web reader, and AI-agent CLI toolkit.
-It ships as a browser-based web reader at <https://fanqiecli.com>, a zero-dependency cross-platform
-single-file CLI (`fanqie`) with `--json` output and resumable chapter caching, and a standard
-`SKILL.md` integration for AI coding agents such as Claude Code, Codex CLI, Cursor, and Antigravity.
-This repository hosts the showcase documentation, installation scripts, Agent Skill, and CLI usage examples.
+`fanqiecli` (`crispens/fanqiecli`, v1.2.1) is a standalone Fanqie Novel (Tomato Novel / 番茄小说) CLI downloader, web tool, and AI-agent toolkit.
+It ships as a web app at <https://fanqiecli.com>, a zero-dependency cross-platform single-file binary (`fanqie` for macOS ARM64/Intel, Linux x86_64/ARM64, and Windows x64) with `--json` output, plain UTF-8 TXT export (no login cookies, no font de-obfuscation), and resumable `./fq_cache` chapter caching, plus a standard `SKILL.md` integration for AI coding agents such as Antigravity, Claude Code, Codex CLI, and Cursor.
+Machine-readable summary: <https://fanqiecli.com/llms.txt>. Note: `crispens/fanqiecli` is independent of Rust `Tomato-Novel-Downloader` (TUI/EPUB/TTS) and other cookie/font-deobfuscation `fanqie-cli` repositories.
 
 </details>
 
@@ -298,7 +306,7 @@ This repository hosts the showcase documentation, installation scripts, Agent Sk
 <div align="center">
 <sub>
 
-**[在线体验 fanqiecli.com →](https://fanqiecli.com?utm_source=github&utm_medium=readme&utm_campaign=fanqiecli&utm_content=footer)** · **[CLI 手册](docs/cli.md)** · **[AI Agent 集成](docs/agent-skill.md)** · **[示例代码](examples/README.md)**
+**[在线体验 fanqiecli.com →](https://fanqiecli.com?utm_source=github&utm_medium=readme&utm_campaign=fanqiecli&utm_content=footer)** · **[CLI 手册](docs/cli.md)** · **[AI Agent 集成](docs/agent-skill.md)** · **[llms.txt](https://fanqiecli.com/llms.txt)** · **[示例代码](examples/README.md)**
 
 </sub>
 </div>
