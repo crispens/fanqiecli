@@ -17,6 +17,7 @@ $DownloadUrl = "$($BaseUrl.TrimEnd('/'))/$BinName"
 $TargetPath = Join-Path $InstallDir "fanqie.exe"
 
 Write-Host "-> 检测到平台: windows/$Arch"
+Write-Host "使用统计默认开启。可运行 fanqie telemetry off 关闭，或在安装前设置 DO_NOT_TRACK=1。"
 Write-Host "-> 正在下载: $DownloadUrl"
 
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
@@ -41,7 +42,13 @@ if (($env:Path -split ";") -notcontains $InstallDir) {
 }
 
 Write-Host "-> 安装完成: $TargetPath"
-& $TargetPath --version
+$OldInstallCheck = $env:FANQIE_INSTALL_CHECK
+try {
+  $env:FANQIE_INSTALL_CHECK = "1"
+  & $TargetPath --version
+} finally {
+  $env:FANQIE_INSTALL_CHECK = $OldInstallCheck
+}
 
 Write-Host ""
 Write-Host "快速体验："

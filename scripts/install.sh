@@ -52,6 +52,7 @@ TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 echo "-> 检测到平台: ${OS}/${ARCH}"
+echo "使用统计默认开启。可运行 fanqie telemetry off 关闭，或在安装前设置 DO_NOT_TRACK=1。"
 echo "-> 正在下载: ${DOWNLOAD_URL}"
 if ! download_file "$DOWNLOAD_URL" "${TMP_DIR}/${BIN_NAME}"; then
   echo "下载失败：当前分发源尚未提供 ${BIN_NAME} 二进制包。" >&2
@@ -81,7 +82,7 @@ mv "${TMP_DIR}/${BIN_NAME}" "${INSTALL_DIR}/fanqie"
 chmod +x "${INSTALL_DIR}/fanqie"
 
 echo "-> 安装完成: ${INSTALL_DIR}/fanqie"
-"${INSTALL_DIR}/fanqie" --version || true
+FANQIE_INSTALL_CHECK=1 "${INSTALL_DIR}/fanqie" --version || true
 
 case ":$PATH:" in
   *":$INSTALL_DIR:"*) ;;
