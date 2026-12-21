@@ -2,9 +2,6 @@
 set -eu
 
 # 番茄CLI 跨平台一键安装脚本（macOS / Linux）
-# 用法：
-#   sh scripts/install.sh
-#   curl -fsSL https://api.fanqiecli.com/api/cli/install.sh | sh
 BASE_URL="${FANQIE_BASE_URL:-https://api.fanqiecli.com/api/cli/releases}"
 INSTALL_DIR="${FANQIE_INSTALL_DIR:-$HOME/.local/bin}"
 
@@ -48,7 +45,8 @@ ARCH="$(detect_arch)"
 BIN_NAME="fanqie-${OS}-${ARCH}"
 DOWNLOAD_URL="${BASE_URL%/}/${BIN_NAME}"
 
-TMP_DIR="$(mktemp -d)"
+mkdir -p "$INSTALL_DIR"
+TMP_DIR="$(mktemp -d "${INSTALL_DIR}/.fanqie-install.XXXXXXXX")"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 echo "-> 检测到平台: ${OS}/${ARCH}"
@@ -56,33 +54,58 @@ echo "使用统计默认开启。可运行 fanqie telemetry off 关闭，或在�
 echo "-> 正在下载: ${DOWNLOAD_URL}"
 if ! download_file "$DOWNLOAD_URL" "${TMP_DIR}/${BIN_NAME}"; then
   echo "下载失败：当前分发源尚未提供 ${BIN_NAME} 二进制包。" >&2
-  echo "请前往 https://fanqiecli.com/cli 查看当前可用平台构建。" >&2
+  echo "如在源码目录，可在对应平台执行: python3 scripts/build_binary.py" >&2
   exit 1
 fi
 
-# 若提供 SHA256 文件则校验完整性
-if download_file "${DOWNLOAD_URL}.sha256" "${TMP_DIR}/${BIN_NAME}.sha256" 2>/dev/null; then
-  EXPECTED="$(awk '{print $1}' "${TMP_DIR}/${BIN_NAME}.sha256")"
-  if command -v shasum >/dev/null 2>&1; then
-    ACTUAL="$(shasum -a 256 "${TMP_DIR}/${BIN_NAME}" | awk '{print $1}')"
-  elif command -v sha256sum >/dev/null 2>&1; then
-    ACTUAL="$(sha256sum "${TMP_DIR}/${BIN_NAME}" | awk '{print $1}')"
-  else
-    ACTUAL=""
-  fi
-  if [ -n "$ACTUAL" ] && [ "$EXPECTED" != "$ACTUAL" ]; then
-    echo "SHA256 校验失败，已中止安装。" >&2
-    exit 1
-  fi
-  echo "-> SHA256 校验通过"
+if ! download_file "${DOWNLOAD_URL}.sha256" "${TMP_DIR}/checksum"; then
+  echo "无法获取 SHA256 校验文件，已中止安装。" >&2
+  exit 1
 fi
+EXPECTED="$(awk 'NR == 1 { print tolower($1) }' "${TMP_DIR}/checksum")"
+case "$EXPECTED" in
+  *[!0-9a-f]*|'') echo "SHA256 格式无效，已中止安装。" >&2; exit 1 ;;
+esac
+if [ "${#EXPECTED}" -ne 64 ]; then
+  echo "SHA256 格式无效，已中止安装。" >&2
+  exit 1
+fi
+if command -v shasum >/dev/null 2>&1; then
+  HASH_LINE="$(shasum -a 256 "${TMP_DIR}/${BIN_NAME}")"
+elif command -v sha256sum >/dev/null 2>&1; then
+  HASH_LINE="$(sha256sum "${TMP_DIR}/${BIN_NAME}")"
+else
+  echo "缺少 shasum 或 sha256sum，无法验证安装包，已中止安装。" >&2
+  exit 1
+fi
+if [ "$EXPECTED" != "${HASH_LINE%% *}" ]; then
+  echo "SHA256 校验失败，已中止安装。" >&2
+  exit 1
+fi
+echo "-> SHA256 校验通过"
 
-mkdir -p "$INSTALL_DIR"
-mv "${TMP_DIR}/${BIN_NAME}" "${INSTALL_DIR}/fanqie"
-chmod +x "${INSTALL_DIR}/fanqie"
-
-echo "-> 安装完成: ${INSTALL_DIR}/fanqie"
-FANQIE_INSTALL_CHECK=1 "${INSTALL_DIR}/fanqie" --version || true
+TARGET="${INSTALL_DIR}/fanqie"
+if [ -d "$TARGET" ]; then
+  echo "目标路径是目录，已中止安装。" >&2
+  exit 1
+fi
+chmod +x "${TMP_DIR}/${BIN_NAME}"
+if [ -e "$TARGET" ] || [ -L "$TARGET" ]; then
+  cp -pP "$TARGET" "${TMP_DIR}/previous"
+fi
+mv -f "${TMP_DIR}/${BIN_NAME}" "$TARGET"
+if VERSION="$(FANQIE_INSTALL_CHECK=1 "$TARGET" --version)" &&
+   printf '%s\n' "$VERSION" | grep -Eq '^fanqie [0-9]+[.][0-9]+[.][0-9]+$'; then
+  echo "-> 安装完成: $TARGET ($VERSION)"
+else
+  if [ -e "${TMP_DIR}/previous" ] || [ -L "${TMP_DIR}/previous" ]; then
+    mv -f "${TMP_DIR}/previous" "$TARGET"
+  else
+    rm -f "$TARGET"
+  fi
+  echo "启动验证失败，已撤销本次安装。" >&2
+  exit 1
+fi
 
 case ":$PATH:" in
   *":$INSTALL_DIR:"*) ;;
@@ -95,5 +118,5 @@ esac
 
 echo ""
 echo "快速体验："
-echo "  fanqie search \"十日终焉\" --pick"
+echo "  fanqie search \"异兽迷城\" --pick"
 echo "  fanqie skill --install claude   # 或 antigravity / codex / cursor"
