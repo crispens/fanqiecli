@@ -25,7 +25,7 @@ or install a zero-dependency single-file CLI (`fanqie`) for macOS, Linux, and Wi
 </p>
 
 <p>
-  <img src="assets/badges/version.svg" height="20" alt="version v1.4.0" />
+  <img src="assets/badges/version.svg" height="20" alt="version v1.5.0" />
   <img src="assets/badges/status.svg" height="20" alt="status online" />
   <img src="assets/badges/platform.svg" height="20" alt="CLI macOS Linux Windows" />
   <img src="assets/badges/agent.svg" height="20" alt="AI Agent SKILL.md Ready" />
@@ -96,9 +96,14 @@ fanqie search "https://fanqienovel.com/page/7143038691944959011"
 fanqie info 7143038691944959011              # 查看书籍详情（字数、评分、状态、简介）
 fanqie chapters 7143038691944959011 --limit 20
 fanqie chapter 7173216089122439711 --limit 500
+fanqie reviews 7143038691944959011 --pages 2 --json     # 书评与评分
+fanqie comments 7143038691944959011 7173216089122439711  # 本章有段评的原文段号和条数
+fanqie comments 7143038691944959011 7173216089122439711 --para 65 --json  # 段评正文
 fanqie download 7143038691944959011          # 自动以书名命名，默认共享 ./fq_cache
 fanqie download 7143038691944959011 --start 1 --end 50 -w 24
 ```
+
+评论查询默认通过 `https://api.fanqiecli.com` 读取公开内容，按需发送书籍 ID、章节 ID、段号和分页参数。关闭匿名使用统计后仍需发送这些查询参数。可用 `FANQIE_COMMENTS_API` 指定自托管服务根地址，例如 `http://127.0.0.1:8092`。
 
 完整命令参数、JSON 输出字段与管道技巧见 **[CLI 完整手册](docs/cli.md)**；可直接运行的 Shell / Python / Agent 集成脚本见 **[`examples/`](examples/README.md)**。
 
@@ -129,6 +134,7 @@ fanqie skill --install project       # ./.agents/skills/fanqie-cli/SKILL.md（�
 | 书城与发现 | 首页今日精选、男女频与 12+ 题材分类筛选、实时热搜榜与热门标签、完结/连载状态过滤 |
 | 搜索与联想 | 书名/作者关键词搜索、多页翻页去重、输入实时联想词、书单结果一键阅读/目录/下载/导入 Agent |
 | 书籍详情与目录 | 全量分章目录（百章区间快速切换 + 倒序 + 章节名筛选）、书内全文关键词检索、相关书籍推荐 |
+| 书评与段评 | 书籍详情页查看书评和评分，阅读器点段末气泡查看原文和段评。支持本章段评索引、继续翻页和隐藏气泡 |
 | 沉浸式阅读器 | 多纸张护眼主题（浅色/深色/羊皮纸等）、字号与行距调节、快捷键切章（`←`/`→`/`M`/`A`）、下一章预加载、单章导入 Agent |
 | 并发下载与续传 | Web 端 SSE 实时进度推送导出 TXT；CLI 支持 24 线程并发、整本或 `--start`/`--end` 区间下载，章节级 `./fq_cache` 断点续传 |
 | 跨平台单文件 CLI | 独立编译可执行文件（免 Python / pip），支持 macOS / Linux / Windows，原生 `--json` 管道输出与 `--pick` 交互下载 |
@@ -217,7 +223,7 @@ fanqiecli/
 
 | 维度 | 说明 |
 |---|---|
-| 主线版本 | `v1.4.0` |
+| 主线版本 | `v1.5.0` |
 | 在线站点 | <https://fanqiecli.com> |
 | CLI & Agent 中心 | <https://fanqiecli.com/cli> |
 | AI 摘要规范 | <https://fanqiecli.com/llms.txt> |
@@ -289,7 +295,7 @@ fanqiecli/
 
 <br />
 
-`fanqiecli` (`crispens/fanqiecli`, v1.4.0) is a standalone Fanqie Novel (Tomato Novel / 番茄小说) CLI downloader, web tool, and AI-agent toolkit.
+`fanqiecli` (`crispens/fanqiecli`, v1.5.0) is a standalone Fanqie Novel (Tomato Novel / 番茄小说) CLI downloader, web tool, and AI-agent toolkit.
 It ships as a web app at <https://fanqiecli.com>, a zero-dependency cross-platform single-file binary (`fanqie` for macOS ARM64/Intel, Linux x86_64/ARM64, and Windows x64) with `--json` output, plain UTF-8 TXT export (no login cookies, no font de-obfuscation), and resumable `./fq_cache` chapter caching, plus a standard `SKILL.md` integration for AI coding agents such as Antigravity, Claude Code, Codex CLI, and Cursor.
 Machine-readable summary: <https://fanqiecli.com/llms.txt>. Note: `crispens/fanqiecli` is independent of Rust `Tomato-Novel-Downloader` (TUI/EPUB/TTS) and other cookie/font-deobfuscation `fanqie-cli` repositories.
 

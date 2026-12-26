@@ -138,7 +138,23 @@ fanqie download 7143038691944959011
 fanqie download 7143038691944959011 --start 1 --end 50 -w 16 -o 十日终焉_试读.txt
 ```
 
-### 6. Agent Skill 管理：`fanqie skill`
+### 6. 书评和段评
+
+```bash
+fanqie reviews 7143038691944959011 --pages 2 --json     # 书评与评分
+fanqie comments 7143038691944959011 7173216089122439711  # 本章有段评的原文段号和条数
+fanqie comments 7143038691944959011 7173216089122439711 --para 65 --json  # 段评正文
+```
+
+先用 `fanqie chapters <book_id> --json` 获取章节 ID。省略 `--para` 时会列出有段评的原文段号和条数。原文段号可以为 0，插图、换行和扉页会影响行号，请按查询到的段号读取正文。
+
+书评和指定段评每页默认请求 10 条，可用 `--limit 1` 到 `--limit 30` 调整。用 `--pages 2` 连读两页，或把上次的下一页游标完整传给 `--cursor`。列表会按评论 ID 去重，返回数可能少于请求数。评论仅供阅读，不支持发表和点赞，下载 TXT 不包含评论。
+
+`--json` 下，段评统计返回 `[{para_index, count}]`。书评和指定段评返回 `items`、`total`、`source`、`has_more` 和 `cursor`。每条评论包含字符串 ID、作者、正文、评分、点赞数和秒级发布时间。段评的 `source` 是原段文字，书评评分为 10 分制。查询失败时命令以非零状态退出。
+
+评论查询默认通过 `https://api.fanqiecli.com` 读取公开内容，按需发送书籍 ID、章节 ID、段号和分页参数。关闭匿名使用统计后仍需发送这些查询参数。可用 `FANQIE_COMMENTS_API` 指定自托管服务根地址，例如 `http://127.0.0.1:8092`。
+
+### 7. Agent Skill 管理：`fanqie skill`
 
 ```bash
 fanqie skill                              # 打印内置 SKILL.md 原文
