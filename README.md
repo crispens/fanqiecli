@@ -25,7 +25,7 @@ or install a zero-dependency single-file CLI (`fanqie`) for macOS, Linux, and Wi
 </p>
 
 <p>
-  <img src="assets/badges/version.svg" height="20" alt="version v1.3.2" />
+  <img src="assets/badges/version.svg" height="20" alt="version v1.4.0" />
   <img src="assets/badges/status.svg" height="20" alt="status online" />
   <img src="assets/badges/platform.svg" height="20" alt="CLI macOS Linux Windows" />
   <img src="assets/badges/agent.svg" height="20" alt="AI Agent SKILL.md Ready" />
@@ -91,6 +91,8 @@ irm https://api.fanqiecli.com/api/cli/install.ps1 | iex
 fanqie --version                             # 检查版本
 fanqie search "十日终焉" --pages 2            # 搜索书籍（加 --json 输出结构化数组）
 fanqie search "十日终焉" --pick               # 交互式输入序号直接整本下载
+fanqie search 7143038691944959011 --json     # 按书籍 ID 精确搜索
+fanqie search "https://fanqienovel.com/page/7143038691944959011"
 fanqie info 7143038691944959011              # 查看书籍详情（字数、评分、状态、简介）
 fanqie chapters 7143038691944959011 --limit 20
 fanqie chapter 7173216089122439711 --limit 500
@@ -215,7 +217,7 @@ fanqiecli/
 
 | 维度 | 说明 |
 |---|---|
-| 主线版本 | `v1.3.2` |
+| 主线版本 | `v1.4.0` |
 | 在线站点 | <https://fanqiecli.com> |
 | CLI & Agent 中心 | <https://fanqiecli.com/cli> |
 | AI 摘要规范 | <https://fanqiecli.com/llms.txt> |
@@ -287,7 +289,7 @@ fanqiecli/
 
 <br />
 
-`fanqiecli` (`crispens/fanqiecli`, v1.3.2) is a standalone Fanqie Novel (Tomato Novel / 番茄小说) CLI downloader, web tool, and AI-agent toolkit.
+`fanqiecli` (`crispens/fanqiecli`, v1.4.0) is a standalone Fanqie Novel (Tomato Novel / 番茄小说) CLI downloader, web tool, and AI-agent toolkit.
 It ships as a web app at <https://fanqiecli.com>, a zero-dependency cross-platform single-file binary (`fanqie` for macOS ARM64/Intel, Linux x86_64/ARM64, and Windows x64) with `--json` output, plain UTF-8 TXT export (no login cookies, no font de-obfuscation), and resumable `./fq_cache` chapter caching, plus a standard `SKILL.md` integration for AI coding agents such as Antigravity, Claude Code, Codex CLI, and Cursor.
 Machine-readable summary: <https://fanqiecli.com/llms.txt>. Note: `crispens/fanqiecli` is independent of Rust `Tomato-Novel-Downloader` (TUI/EPUB/TTS) and other cookie/font-deobfuscation `fanqie-cli` repositories.
 

@@ -24,7 +24,7 @@ Write-Host "-> 正在下载: $DownloadUrl"
 
 New-Item -ItemType Directory -Force -Path $TmpDir | Out-Null
 try {
-  $BinaryUrl = if ($env:FANQIE_BASE_URL) { $DownloadUrl } else { "${DownloadUrl}?v=1.3.2" }
+  $BinaryUrl = if ($env:FANQIE_BASE_URL) { $DownloadUrl } else { "${DownloadUrl}?v=1.4.0" }
   Invoke-WebRequest -Uri $BinaryUrl -OutFile $TmpBin -UseBasicParsing
 
   Invoke-WebRequest -Uri "$DownloadUrl.sha256" -OutFile $TmpSha -UseBasicParsing

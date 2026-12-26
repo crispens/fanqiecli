@@ -31,7 +31,9 @@ fanqie --version
 1. **搜索书籍（优先使用 `--json` 以便精确提取 `book_id`）**
    ```bash
    fanqie search "十日终焉" --pages 1 --json
+   fanqie search 7143038691944959011 --json
    ```
+   用户给出书籍 ID 或完整书籍详情链接时，直接用它作为搜索参数，按字符串保留 ID。精确匹配最多返回一本书。
    返回数组中的每项包含 `book_id`、`book_name`、`author`、`category`、`score`、`abstract` 等字段。
 
 2. **查看书籍详情**

@@ -42,7 +42,7 @@
 
 ```text
 你可以调用本机独立可执行命令 `fanqie` 来搜索、查阅和下载番茄小说：
-1. 搜索书籍：fanqie search "<关键词>" --json（提取 book_id、book_name、author、score）
+1. 搜索书籍：fanqie search "<关键词、书籍 ID 或书籍详情链接>" --json（提取 book_id、book_name、author、score）
 2. 查看详情：fanqie info <book_id> --json
 3. 浏览目录：fanqie chapters <book_id> --limit 30 --json（提取 item_id）
 4. 阅读正文：fanqie chapter <item_id> --limit 1500

@@ -56,6 +56,8 @@ fanqie --help
 fanqie search <keyword> [选项]
 ```
 
+网页搜索框和 CLI 均接受书名、作者、18–20 位书籍 ID，以及番茄小说或本站的书籍详情链接。ID 和链接只匹配一本书，`--pages` 不会重复查询，`--json` 仍返回数组。短数字书名（如 `1984`）按关键词搜索。章节链接和需要跳转的短链接无法直接定位书籍，请复制书籍详情页的地址。
+
 | 参数 | 默认值 | 说明 |
 |---|---|---|
 | `--pages N` | `1` | 翻页数量（自动跨页去重） |
@@ -69,6 +71,10 @@ fanqie search <keyword> [选项]
 ```bash
 # 普通终端阅读
 fanqie search "十日终焉" --pages 2
+
+# 按书籍 ID 或书籍详情链接精确查找
+fanqie search 7143038691944959011 --json
+fanqie search "https://fanqienovel.com/page/7143038691944959011" --pick
 
 # 交互选书直接下载
 fanqie search "十日终焉" --pick
